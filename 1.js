@@ -189,6 +189,14 @@ document.addEventListener('click', function(e) {
     }
 });
 
+// Обработчики для кнопок на изображениях окон
+document.querySelector('.minimize-btn').addEventListener('click', function(e) {
+    e.stopPropagation();
+    const windowEl = document.querySelector('.window-left');
+    windowEl.style.display = 'none';
+    createTaskbarIcon('window-left');
+});
+
 // Часы в taskbar (опционально)
 function updateClock() {
     const now = new Date();
