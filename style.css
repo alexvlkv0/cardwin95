@@ -1,0 +1,183 @@
+@font-face {
+    font-family: 'win95';
+    src: url('resources/IBM_MDA.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "win95", Arial, sans-serif;
+    background: url('resources/back.jpg') no-repeat center/cover;
+    min-height: 100vh;
+    color: #000;
+}
+
+.taskbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 32px;
+    background-color: #c0c0c0;
+    border-bottom: 1px solid #808080;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+}
+
+.taskbar .start-menu {
+    width: 64px;
+    height: 30px;
+    background-color: #b0b0b0;
+    cursor: pointer;
+    user-select: none;
+    /* display: flex; */
+    align-items: center;
+    justify-content: center;
+}
+
+.start-img {height: 30px;}
+#arch {color: rgba(56, 56, 56, 0.411);}
+
+.windows-container {
+    padding-top: 40px;
+    padding-bottom: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    min-height: inherit;
+}
+
+.window {
+    width: 620px;
+    height: 461px;
+    background: transparent;
+    position: relative;
+}
+
+.window.window-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.window.window-left .window-photo {
+    max-width: 593px;
+    max-height: 461px;
+    object-fit: contain;
+    object-position: center top;
+    display: flex;
+}
+
+.window.window-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.window.window-right .window-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    z-index: 0;
+}
+
+.window.window-right .window-text-wrapper {
+    width: 80%;
+    max-width: 480px;
+    height: 40%;
+    padding: 12px;
+    box-sizing: border-box;
+    background: transparent;
+    overflow-y: auto;
+    z-index: 1;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.window.window-right .window-text-wrapper::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+    background-color: #c0c0c0;
+}
+
+.window.window-right .window-text-wrapper .window-content {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.window.window-right .window-text-wrapper .window-content h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+    color: #000080;
+}
+
+.footer {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 30px;
+    background-color: #c0c0c0;
+    border-top: 1px solid #808080;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #000;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.footer-email {
+    color: #000;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.footer-tg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tg-icon {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+    .windows-container {
+        flex-direction: column;
+        align-items: center;
+        padding-top: 56px;
+        padding-bottom: 80px;
+    }
+
+    .window {
+        width: 90vw;
+        height: 400px;
+    }
+
+    .window.window-right .window-text-wrapper {
+        width: 90%;
+        max-height: 65%;
+    }
+}
