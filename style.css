@@ -66,14 +66,22 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
+}
+
+.window.window-left .window-photo-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 587px;
 }
 
 .window.window-left .window-photo {
-    max-width: 593px;
-    max-height: 461px;
-    object-fit: contain;
-    object-position: center top;
-    display: flex;
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    pointer-events: none;
 }
 
 .window.window-left .overlay-btn {
