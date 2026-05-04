@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Визитка</title>
     <link rel="stylesheet" href="style.css">
+    <script src="s.js" defer></script>
 </head>
 <body class="desktop">
     <header class="taskbar">
@@ -17,7 +18,14 @@
         <div class="window window-left">
             <div class="window-photo-wrapper">
                 <img src="resources/paint.png" alt="Фото" class="window-photo" />
-                <button class="overlay-btn minimize-btn" title="Свернуть"></button>
+                <svg class="controls-overlay" viewBox="0 0 587 854" preserveAspectRatio="none">
+                    <!-- Кнопка СВЕРНУТЬ: x=467 y=12 width=33 height=30 -->
+                    <rect class="control-zone" id="btn-minimize" x="467" y="12" width="33" height="30" />
+                    <!-- Кнопка ВО ВЕСЬ ЭКРАН: x=501 y=12 width=33 height=30 -->
+                    <rect class="control-zone" id="btn-maximize" x="501" y="12" width="33" height="30" />
+                    <!-- Кнопка ЗАКРЫТЬ: x=540 y=12 width=34 height=30 -->
+                    <rect class="control-zone" id="btn-close" x="540" y="12" width="34" height="30" />
+                </svg>
             </div>
         </div>
         <div class="window window-right">

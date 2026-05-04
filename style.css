@@ -73,7 +73,6 @@ body {
     position: relative;
     display: inline-block;
     width: 100%;
-    max-width: 587px;
 }
 
 .window.window-left .window-photo {
@@ -84,21 +83,27 @@ body {
     pointer-events: none;
 }
 
-.window.window-left .overlay-btn {
+.window.window-left .controls-overlay {
     position: absolute;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    margin: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     z-index: 10;
+    cursor: default;
 }
 
-.window.window-left .minimize-btn {
-    top: 1.41%;
-    left: 79.56%;
-    width: 5.62%;
-    height: 3.51%;
+.window.window-left .control-zone {
+    fill: transparent;
+    cursor: pointer;
+}
+
+.window.window-left .control-zone:hover {
+    fill: rgba(255, 255, 255, 0.2);
+}
+
+.window.window-left .control-zone:active {
+    fill: rgba(255, 255, 255, 0.4);
 }
 
 .window.window-right {
