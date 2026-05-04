@@ -77,6 +77,9 @@ body {
     display: flex;
     width: 100%;
     height: 100%;
+    /* Сохраняем пропорции 587/854 */
+    aspect-ratio: 587 / 854;
+    max-height: 100%;
 }
 
 .window.window-left .window-photo {
@@ -90,37 +93,13 @@ body {
 
 .window.window-left .controls-overlay {
     position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     z-index: 10;
     cursor: default;
-    pointer-events: auto;
-    transition: none;
-}
-
-.window.window-left.fullscreen {
-    position: fixed;
-    top: 32px;
-    left: 0;
-    width: 100vw !important;
-    height: calc(100vh - 32px - 30px) !important;
-    max-width: none !important;
-    z-index: 99;
-    padding: 0;
-}
-
-.window.window-left.fullscreen .window-photo-wrapper {
-    width: 100%;
-    height: 100%;
-}
-
-.window.window-left.fullscreen .window-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.window.window-left.fullscreen .controls-overlay {
-    width: 100%;
-    height: 100%;
+    pointer-events: none;
 }
 
 .window.window-left .control-zone {
@@ -135,6 +114,34 @@ body {
 
 .window.window-left .control-zone:active {
     fill: rgba(255, 255, 255, 0.4);
+}
+
+.window.window-left.fullscreen {
+    position: fixed !important;
+    top: 32px !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: calc(100vh - 32px - 30px) !important;
+    max-width: none !important;
+    z-index: 99;
+    padding: 0;
+}
+
+.window.window-left.fullscreen .window-photo-wrapper {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.window.window-left.fullscreen .window-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.window.window-left.fullscreen .controls-overlay {
+    width: 100%;
+    height: 100%;
 }
 
 .window.window-right {
@@ -156,12 +163,12 @@ body {
 
 .window.window-right .window-text-wrapper {
     position: absolute;
-    top: 52px;
+    top: 59px; /* Сдвинул на ~7% ниже (было 52px) */
     left: 50%;
     transform: translateX(-50%);
     width: 85%;
     max-width: 300px;
-    max-height: calc(100% - 52px);
+    max-height: calc(100% - 59px);
     padding: 10px;
     box-sizing: border-box;
     background: transparent;
@@ -242,23 +249,33 @@ body {
         min-height: 300px;
     }
 
+    .window.window-left .window-photo-wrapper {
+        aspect-ratio: 587 / 854;
+        height: auto;
+    }
+
     .window.window-right .window-text-wrapper {
         position: absolute;
-        top: 52px;
+        top: 59px;
         left: 50%;
         transform: translateX(-50%);
         width: 85%;
         max-width: 300px;
-        max-height: calc(100% - 52px);
+        max-height: calc(100% - 59px);
     }
 
     .window.window-left.fullscreen {
-        position: fixed;
-        top: 32px;
-        left: 0;
+        position: fixed !important;
+        top: 32px !important;
+        left: 0 !important;
         width: 100vw !important;
         height: calc(100vh - 32px - 30px) !important;
         max-width: none !important;
         padding: 0;
+    }
+
+    .window.window-left.fullscreen .window-photo-wrapper {
+        aspect-ratio: auto;
+        height: 100%;
     }
 }
