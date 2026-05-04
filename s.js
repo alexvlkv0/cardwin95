@@ -20,12 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
         btnMaximize.addEventListener('click', () => {
             console.log('На весь экран');
             if (!isFullScreen) {
-                windowLeft.style.width = '100%';
-                windowLeft.style.maxWidth = '100%';
+                windowLeft.classList.add('fullscreen');
                 isFullScreen = true;
             } else {
-                windowLeft.style.width = '';
-                windowLeft.style.maxWidth = '';
+                windowLeft.classList.remove('fullscreen');
                 isFullScreen = false;
             }
         });
