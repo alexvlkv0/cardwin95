@@ -72,6 +72,11 @@ body {
     height: 100%;
 }
 
+.window.window-left {
+    aspect-ratio: 587 / 854; /* ЖЕСТКО сохраняем пропорции оригинала 587x854 */
+    max-width: none; /* Убираем ограничение 50%, пусть занимает сколько нужно по ширине */
+}
+
 .window.window-left .window-photo-wrapper {
     position: relative;
     display: flex;
