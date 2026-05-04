@@ -36,4 +36,35 @@ document.addEventListener('DOMContentLoaded', () => {
             windowLeft.style.display = 'none';
         });
     }
+
+    // Обновление SVG при изменении размера окна
+    function updateSVG() {
+        const svg = windowLeft.querySelector('.controls-overlay');
+        const img = windowLeft.querySelector('.window-photo');
+        
+        if (svg && img) {
+            const rect = img.getBoundingClientRect();
+            const containerRect = windowLeft.getBoundingClientRect();
+            
+            // Масштабируем SVG координаты относительно изображения
+            const scaleX = rect.width / 587;
+            const scaleY = rect.height / 854;
+            
+            svg.style.transform = `scale(${scaleX}, ${scaleY})`;
+            svg.style.transformOrigin = 'top left';
+            svg.style.left = (rect.left - containerRect.left) + 'px';
+            svg.style.top = (rect.top - containerRect.top) + 'px';
+            svg.style.width = rect.width + 'px';
+            svg.style.height = rect.height + 'px';
+        }
+    }
+
+    window.addEventListener('resize', updateSVG);
+    
+    // Наблюдатель за изменениями класса fullscreen
+    const observer = new MutationObserver(updateSVG);
+    observer.observe(windowLeft, { attributes: true, attributeFilter: ['class'] });
+
+    // Вызываем один раз при загрузке
+    updateSVG();
 });

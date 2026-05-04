@@ -48,14 +48,17 @@ body {
 #arch {color: rgba(56, 56, 56, 0.411);}
 
 .windows-container {
-    padding-top: 32px;
-    padding-bottom: 30px;
+    position: fixed;
+    top: 32px;
+    left: 0;
+    right: 0;
+    bottom: 30px;
     display: flex;
     justify-content: center;
     align-items: stretch;
     gap: 20px;
-    height: calc(100vh - 32px - 30px);
     width: 100%;
+    padding: 0 20px;
 }
 
 .window {
@@ -66,6 +69,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    height: 100%;
 }
 
 .window.window-left .window-photo-wrapper {
@@ -86,13 +90,10 @@ body {
 
 .window.window-left .controls-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
     z-index: 10;
     cursor: default;
     pointer-events: auto;
+    transition: none;
 }
 
 .window.window-left.fullscreen {
@@ -103,6 +104,7 @@ body {
     height: calc(100vh - 32px - 30px) !important;
     max-width: none !important;
     z-index: 99;
+    padding: 0;
 }
 
 .window.window-left.fullscreen .window-photo-wrapper {
@@ -137,6 +139,8 @@ body {
 
 .window.window-right {
     position: relative;
+    width: 100%;
+    height: 100%;
 }
 
 .window.window-right .window-bg {
@@ -152,12 +156,12 @@ body {
 
 .window.window-right .window-text-wrapper {
     position: absolute;
-    top: 45px;
+    top: 52px;
     left: 50%;
     transform: translateX(-50%);
     width: 85%;
     max-width: 300px;
-    max-height: calc(100% - 45px);
+    max-height: calc(100% - 52px);
     padding: 10px;
     box-sizing: border-box;
     background: transparent;
@@ -228,8 +232,7 @@ body {
     .windows-container {
         flex-direction: column;
         align-items: stretch;
-        padding-top: 32px;
-        padding-bottom: 30px;
+        padding: 0 10px;
     }
 
     .window {
@@ -241,12 +244,12 @@ body {
 
     .window.window-right .window-text-wrapper {
         position: absolute;
-        top: 45px;
+        top: 52px;
         left: 50%;
         transform: translateX(-50%);
         width: 85%;
         max-width: 300px;
-        max-height: calc(100% - 45px);
+        max-height: calc(100% - 52px);
     }
 
     .window.window-left.fullscreen {
@@ -256,5 +259,6 @@ body {
         width: 100vw !important;
         height: calc(100vh - 32px - 30px) !important;
         max-width: none !important;
+        padding: 0;
     }
 }
